@@ -1,0 +1,70 @@
+
+<section class="certificates-page">
+
+  <h1>My Certificates</h1>
+  <p class="subtitle">Certificates issued for students in your courses</p>
+
+  @if (trainerContext.relatedCertificates().length > 0) {
+
+    <div class="certificates-grid">
+
+      @for (certificate of trainerContext.relatedCertificates(); track certificate.id) {
+
+        <div class="certificate-card">
+
+          <div class="certificate-icon">
+            <span>🏆</span>
+          </div>
+
+          <div class="certificate-info">
+
+            <h2>Certificate of Completion</h2>
+
+            <p>
+              <strong>Certificate ID:</strong>
+              {{ certificate.id }}
+            </p>
+
+            <p>
+              <strong>Request ID:</strong>
+              {{ certificate.requestId }}
+            </p>
+
+            <p>
+              <strong>Student ID:</strong>
+              {{ certificate.studentId }}
+            </p>
+
+            <p>
+              <strong>Course ID:</strong>
+              {{ certificate.courseId }}
+            </p>
+
+            <p>
+              <strong>Status:</strong>
+              {{ certificate.status }}
+            </p>
+
+            <p>
+              <strong>Created At:</strong>
+              {{ certificate.createdAt }}
+            </p>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-state">
+      <h2>No Certificates Found</h2>
+      <p>No certificates have been issued for your courses yet.</p>
+    </div>
+
+  }
+
+</section>

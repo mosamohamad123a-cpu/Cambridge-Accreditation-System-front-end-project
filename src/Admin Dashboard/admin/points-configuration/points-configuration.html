@@ -1,0 +1,112 @@
+
+<section class="points-page">
+
+  <div class="page-header">
+    <h1>Points Configuration</h1>
+    <p>Configure accreditation points for certificates and training hours.</p>
+  </div>
+
+  <div class="configuration-card">
+
+    <h2>Configure Points Weights</h2>
+
+    <form [formGroup]="pointsForm" (ngSubmit)="saveConfiguration()">
+
+      <div class="form-group">
+        <label for="certificateWeight">
+          Certificate Weight
+        </label>
+
+        <input
+          id="certificateWeight"
+          type="number"
+          min="0"
+          formControlName="certificateWeight"
+          placeholder="Enter certificate weight"
+        />
+
+        @if (
+          pointsForm.controls.certificateWeight.touched &&
+          pointsForm.controls.certificateWeight.invalid
+        ) {
+          <small class="error-message">
+            Certificate weight must be a nonnegative number.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="trainingHourWeight">
+          Training Hour Weight
+        </label>
+
+        <input
+          id="trainingHourWeight"
+          type="number"
+          min="0"
+          formControlName="trainingHourWeight"
+          placeholder="Enter training hour weight"
+        />
+
+        @if (
+          pointsForm.controls.trainingHourWeight.touched &&
+          pointsForm.controls.trainingHourWeight.invalid
+        ) {
+          <small class="error-message">
+            Training hour weight must be a nonnegative number.
+          </small>
+        }
+      </div>
+
+      <button type="submit">
+        Save Configuration
+      </button>
+
+    </form>
+
+  </div>
+
+  <div class="example-card">
+
+    <h2>Calculation Example</h2>
+
+    <p>Example values:</p>
+
+    <div class="example-values">
+      <p>
+        <strong>Certificate Count:</strong>
+        {{ exampleCertificateCount }}
+      </p>
+
+      <p>
+        <strong>Training Hours:</strong>
+        {{ exampleTrainingHours }}
+      </p>
+    </div>
+
+    <div class="formula">
+      <h3>Points Formula</h3>
+
+      <p>
+        (Certificate Count × Certificate Weight)
+        +
+        (Training Hours × Training Hour Weight)
+      </p>
+
+      <p class="calculation">
+        ({{ exampleCertificateCount }} ×
+        {{ pointsForm.controls.certificateWeight.value ?? 0 }})
+        +
+        ({{ exampleTrainingHours }} ×
+        {{ pointsForm.controls.trainingHourWeight.value ?? 0 }})
+      </p>
+
+      <div class="result">
+        <span>Total Points</span>
+        <strong>{{ examplePoints }}</strong>
+      </div>
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,175 @@
+
+.points-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  color: #172554;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Configuration Card */
+.configuration-card,
+.example-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.configuration-card h2,
+.example-card h2 {
+  color: #1e3a5f;
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.form-group input {
+  width: 100%;
+  max-width: 450px;
+  padding: 13px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* Save Button */
+.configuration-card button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.configuration-card button:hover {
+  background: #1d4ed8;
+}
+
+/* Calculation Example */
+.example-card {
+  background: #f8fafc;
+}
+
+.example-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.example-values p {
+  color: #475569;
+  font-size: 14px;
+}
+
+.formula {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.formula h3 {
+  color: #1e3a5f;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.formula p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.calculation {
+  color: #334155 !important;
+  font-weight: 600;
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.result span {
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.result strong {
+  color: #1d4ed8;
+  font-size: 26px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .points-page {
+    padding: 20px 14px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .configuration-card,
+  .example-card {
+    padding: 20px;
+  }
+
+  .example-values {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

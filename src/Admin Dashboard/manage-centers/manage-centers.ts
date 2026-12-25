@@ -1,5 +1,6 @@
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
 import {
   FormGroup,
   FormControl,
@@ -7,15 +8,10 @@ import {
   ReactiveFormsModule
 } from '@angular/forms';
 
-interface TrainingCenter {
-   id: string;
-  name: string;
-  location: string;
-  description: string;
-  accreditationDate: string;
-  accreditationStatus: string;
-  
-}
+import {
+  TrainingCenterService,
+  TrainingCenter
+} from '../../center/training-center.service';
 
 @Component({
   selector: 'app-manage-centers',
@@ -26,62 +22,11 @@ interface TrainingCenter {
 })
 export class ManageCenters {
 
-  centers: TrainingCenter[] = [
-   {
-    id: 'Coo1',
-    name: "Jordan Skills Academy",
-    location: "Amman, Jordan",
-    description: "Provides professional and technical training courses.",
-    accreditationStatus: "Active",
-    accreditationDate: "2026-03-15",
-    
-  },
-  {
-    id: 'C002',
-    name: "Future Leaders Center",
-    location: "Irbid, Jordan",
-    description: "Offers leadership and management training.",
-    accreditationStatus: "Active",
-    accreditationDate: "2026-04-10",
-    
-  },
-  {
-    id: 'C003',
-    name: "Smart Training Institute",
-    location: "Zarqa, Jordan",
-    description: "Specializes in computer and programming courses.",
-    accreditationStatus: "Inactive",
-    accreditationDate: "2024-06-20",
+  private centerService = inject(TrainingCenterService);
 
-  },
-  {
-    id: 'C004',
-    name: "Creative Minds Academy",
-    location: "Aqaba, Jordan",
-    description: "Focuses on creative arts and design training.",
-    accreditationStatus: "Active",
-    accreditationDate: "2025-09-05",
-
-  },
-  {
-    id: 'COO5',
-    name: "Tech Innovators Hub",
-    location: "Madaba, Jordan",
-    description: "Provides innovative technology and entrepreneurship training.",
-    accreditationStatus: "Active",
-    accreditationDate: "2025-11-12",
-    
-  },
-  {
-    id: 'C006',
-    name: "Global Business Institute",
-    location: "Aqaba, Jordan",
-    description: "Offers comprehensive business and management training.",
-    accreditationStatus: "Active",
-    accreditationDate: "2025-08-15",
-    
+  get centers(): TrainingCenter[] {
+    return this.centerService.getCenters()();
   }
-  ];
 
   centerForm = new FormGroup({
     name: new FormControl('', {
@@ -110,12 +55,13 @@ export class ManageCenters {
     })
   });
 
-  editingId: string | null = null;
+  editingId: number | null = null;
   showForm = false;
 
-  // Open add form
-  addCenter() {
+  // Add center
+  addCenter(): void {
     this.editingId = null;
+
     this.centerForm.reset({
       name: '',
       location: '',
@@ -127,8 +73,8 @@ export class ManageCenters {
     this.showForm = true;
   }
 
-  // Save new center or update existing center
-  saveCenter() {
+  // Save or update center
+  saveCenter(): void {
 
     if (this.centerForm.invalid) {
       this.centerForm.markAllAsTouched();
@@ -137,29 +83,24 @@ export class ManageCenters {
 
     const formData = this.centerForm.getRawValue();
 
-    if (this.editingId) {
+    if (this.editingId !== null) {
 
-      this.centers = this.centers.map(center =>
-        center.id === this.editingId
-          ? { ...center, ...formData }
-          : center
+      this.centerService.updateCenter(
+        this.editingId,
+        formData
       );
 
     } else {
 
-      const newCenter: TrainingCenter = {
-        id: 'C' + Date.now(),
-        ...formData
-      };
+      this.centerService.addCenter(formData);
 
-      this.centers = [...this.centers, newCenter];
     }
 
     this.cancelForm();
   }
 
   // Edit center
-  editCenter(center: TrainingCenter) {
+  editCenter(center: TrainingCenter): void {
 
     this.editingId = center.id;
 
@@ -175,25 +116,23 @@ export class ManageCenters {
   }
 
   // Withdraw accreditation
-  withdrawAccreditation(center: TrainingCenter) {
+  withdrawAccreditation(center: TrainingCenter): void {
 
     const confirmed = window.confirm(
       `Are you sure you want to withdraw accreditation from ${center.name}?`
     );
 
     if (confirmed) {
-      this.centers = this.centers.map(c =>
-        c.id === center.id
-          ? { ...c, accreditationStatus: 'Inactive' }
-          : c
-      );
+      this.centerService.withdrawAccreditation(center.id);
     }
   }
 
-  // Close form
-  cancelForm() {
+  // Cancel form
+  cancelForm(): void {
+
     this.showForm = false;
     this.editingId = null;
+
     this.centerForm.reset({
       name: '',
       location: '',
@@ -203,4 +142,3 @@ export class ManageCenters {
     });
   }
 }
-

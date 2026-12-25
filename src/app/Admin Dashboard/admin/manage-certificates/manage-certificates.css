@@ -1,0 +1,286 @@
+
+.certificates-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.certificates-page h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #172554;
+}
+
+.certificates-page h2 {
+  color: #1e3a5f;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* Requests and certificates grid */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+/* Cards */
+.certificate-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.certificate-card h2 {
+  font-size: 19px;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.certificate-card p,
+.request-details p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.certificate-card strong,
+.request-details strong {
+  color: #334155;
+}
+
+/* Buttons */
+.certificates-page button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.certificates-page button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.certificates-page button:active {
+  transform: translateY(0);
+}
+
+.certificates-page button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Back button */
+.certificates-page .back-button {
+  background: #e2e8f0;
+  color: #334155;
+  margin-bottom: 22px;
+}
+
+.certificates-page .back-button:hover {
+  background: #cbd5e1;
+}
+
+/* Request details */
+.request-details {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.request-details > h2 {
+  margin-top: 10px;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 55px 20px;
+  margin-top: 25px;
+}
+
+.empty-state h2 {
+  color: #475569;
+}
+
+.empty-state p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .certificates-page {
+    padding: 20px 14px;
+  }
+
+  .certificates-page h1 {
+    font-size: 24px;
+  }
+
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-card {
+    padding: 19px;
+  }
+
+  .request-details {
+    padding: 18px;
+  }
+}
+/* Certificate status badges */
+.status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Submitted */
+.status-submitted {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+/* Received */
+.status-received {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Preparing */
+.status-preparing {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+/* Ready for Collection */
+.status-ready {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Collected */
+.status-collected {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Completed */
+.status-completed {
+  background: #bbf7d0;
+  color: #166534;
+}
+
+/* Status History Section */
+.history-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.history-section h3 {
+  color: #1e3a5f;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history-transition {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.history-actor {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.history-date {
+  color: #64748b;
+  font-size: 12px;
+  margin: 9px 0 0;
+}
+
+.no-history {
+  color: #94a3b8;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .history-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

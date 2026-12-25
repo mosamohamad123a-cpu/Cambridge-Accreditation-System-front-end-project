@@ -1,0 +1,130 @@
+
+<section class="certificates-page">
+
+  <h1>Certificate Management</h1>
+  <p>Submit certificate requests for students in your training center.</p>
+
+  <!-- Certificate Request Form -->
+  <div class="request-card">
+
+    <h2>New Certificate Request</h2>
+
+    <form [formGroup]="certificateForm" (ngSubmit)="submitRequest()">
+
+      <div class="form-group">
+        <label for="course">Select Course</label>
+
+        <select id="course" formControlName="courseId">
+          <option value="">-- Select Course --</option>
+
+          @for (course of courses; track course.id) {
+            <option [value]="course.id">
+              {{ course.title }}
+            </option>
+          }
+        </select>
+
+        @if (certificateForm.get('courseId')?.touched &&
+             certificateForm.get('courseId')?.invalid) {
+          <small class="error">Please select a course.</small>
+        }
+      </div>
+
+      <div class="form-group">
+
+        <label>Select Students</label>
+
+        @for (student of students; track student.id) {
+
+          <label class="student-option">
+            <input
+              type="checkbox"
+              [checked]="isStudentSelected(student.id)"
+              (change)="onStudentChange(student.id, $any($event.target).checked)"
+            />
+
+            {{ student.fullName }}
+          </label>
+
+        }
+
+        @if (students.length === 0) {
+          <p>No students available in this center.</p>
+        }
+
+        @if (certificateForm.get('studentIds')?.touched &&
+             certificateForm.get('studentIds')?.invalid) {
+          <small class="error">Select at least one student.</small>
+        }
+
+      </div>
+
+      <button type="submit">
+        Submit Certificate Request
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- Certificate Requests -->
+  <div class="requests-section">
+
+    <h2>Certificate Requests</h2>
+
+    @if (myRequests.length > 0) {
+
+      @for (request of myRequests; track request.id) {
+
+        <div class="request-item">
+          <h3>Request #{{ request.id }}</h3>
+          <p>Course ID: {{ request.courseId }}</p>
+          <p>Students: {{ request.studentIds.length }}</p>
+          <p>Requested At: {{ request.requestedAt }}</p>
+        </div>
+
+      }
+
+    } @else {
+      <p>No certificate requests found.</p>
+    }
+
+  </div>
+
+  <!-- Generated Certificates -->
+  <div class="certificates-section">
+
+    <h2>Generated Certificates</h2>
+
+    @if (myCertificates.length > 0) {
+
+      @for (certificate of myCertificates; track certificate.id) {
+
+        <div class="certificate-item">
+          <h3>Certificate #{{ certificate.id }}</h3>
+          <p>Student ID: {{ certificate.studentId }}</p>
+          <p>Course ID: {{ certificate.courseId }}</p>
+       <p>Status: {{ certificate.status }}</p>
+<p>Created At: {{ certificate.createdAt }}</p>
+
+@if (certificate.status === 'Ready for Collection') {
+  <button
+    type="button"
+    (click)="confirmCollection(certificate.id)">
+    Confirm Collection
+  </button>
+
+
+}
+        </div>
+
+      }
+
+    } @else {
+      <p>No certificates found.</p>
+    }
+
+  </div>
+
+</section>
+

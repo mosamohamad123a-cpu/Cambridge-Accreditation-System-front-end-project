@@ -1,0 +1,120 @@
+
+.dashboard {
+  padding: 30px;
+  min-height: 100%;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 25px;
+  color: #1e293b;
+}
+
+/* Trainer Information */
+.trainer-info {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.trainer-info h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+  color: #2563eb;
+}
+
+.trainer-info p {
+  font-size: 15px;
+  color: #475569;
+  margin: 14px 0;
+  line-height: 1.6;
+}
+
+.trainer-info strong {
+  color: #1e293b;
+  display: inline-block;
+  min-width: 125px;
+}
+
+/* Dashboard Statistics */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #2563eb;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.09);
+}
+
+.stat-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0 0 15px;
+}
+
+.stat-card p {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0;
+}
+
+/* No Trainer Selected */
+.dashboard > h2 {
+  color: #dc2626;
+  margin-bottom: 10px;
+}
+
+.dashboard > p {
+  color: #64748b;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 15px;
+  }
+
+  .dashboard h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-info {
+    padding: 18px;
+  }
+
+  .trainer-info strong {
+    min-width: 110px;
+  }
+}

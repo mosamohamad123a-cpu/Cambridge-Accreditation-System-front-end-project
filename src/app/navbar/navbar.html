@@ -1,14 +1,68 @@
-<div class="A">
-<ul class="nav">
-  <li class="nav-item">
-    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" routerLink="/training-centers" routerLinkActive="active">Training Centers</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" routerLink="/trainers" routerLinkActive="active">Trainers</a>
-  </li>
 
-</ul>
+<div class="A">
+  <ul class="nav">
+
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="/training-centers"
+         routerLinkActive="active">
+        Training Centers
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="/trainers"
+         routerLinkActive="active">
+        Trainers
+      </a>
+    </li>
+
+    @if (authService.currentUser(); as user) {
+
+      <li class="nav-item">
+        <a class="nav-link"
+           [routerLink]="authService.getDashboardRoute()">
+          Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <span class="nav-link">
+          {{ user.username }} ({{ user.role }})
+        </span>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-link logout-button" (click)="logout()">
+          Logout
+        </button>
+      </li>
+
+    } @else {
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login">
+          Sign In
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/signup">
+          Sign Up
+        </a>
+      </li>
+
+    }
+
+  </ul>
 </div>

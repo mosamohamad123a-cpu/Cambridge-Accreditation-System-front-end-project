@@ -1,0 +1,62 @@
+
+@if (trainerContext.currentTrainer(); as trainer) {
+  <section class="dashboard">
+
+    <h1>Welcome, {{ trainer.name }}</h1>
+
+    <div class="trainer-info">
+      <h2>Trainer Information</h2>
+
+      <p><strong>Name:</strong> {{ trainer.name }}</p>
+
+      <p><strong>Specialization:</strong>
+        {{ trainer.specialization }}
+      </p>
+
+      <p><strong>Location:</strong>
+        {{ trainer.location }}
+      </p>
+
+      <p><strong>Status:</strong>
+        {{ trainer.status }}
+      </p>
+
+      <p><strong>Accreditation:</strong>
+        {{ trainer.accredited ? 'Accredited' : 'Not Accredited' }}
+      </p>
+
+      <p><strong>Experience:</strong>
+        {{ trainer.experience }} years
+      </p>
+    </div>
+
+    <div class="dashboard-stats">
+
+      <div class="stat-card">
+        <h3>Assigned Courses</h3>
+        <p>{{ trainerContext.totalCourses() }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>My Students</h3>
+        <p>{{ trainerContext.totalStudents() }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Certificates</h3>
+        <p>{{ trainerContext.totalCertificates() }}</p>
+      </div>
+<div class="stat-card">
+  <h3>Total Points</h3>
+  <p>{{ trainerContext.totalPoints() }}</p>
+</div>
+    </div>
+
+  </section>
+} @else {
+  <section class="dashboard">
+    <h2>No Trainer Selected</h2>
+    <p>Please select a trainer to view the dashboard.</p>
+  </section>
+}
+

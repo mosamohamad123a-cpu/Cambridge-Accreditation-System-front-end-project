@@ -10,6 +10,8 @@ export interface Trainer {
   experience: number;
   status: string;
   accredited: boolean;
+  trainingCenterId: number;
+accreditationDate: string;
 }
 
 export const trainers: Trainer[] = [
@@ -21,7 +23,9 @@ export const trainers: Trainer[] = [
     description: "Experienced in frontend and backend development.",
     experience: 5,
     status: "Active",
-    accredited: true
+    accredited: true,
+    trainingCenterId: 1,
+    accreditationDate: "2023-01-15"
   },
   {
     id: 2,
@@ -31,7 +35,9 @@ export const trainers: Trainer[] = [
     description: "Specializes in graphic design and visual communication.",
     experience: 4,
     status: "Active",
-    accredited: true
+    accredited: true,
+    trainingCenterId: 1,
+    accreditationDate: "2023-01-15"
   },
   {
     id: 3,
@@ -41,7 +47,9 @@ export const trainers: Trainer[] = [
     description: "Provides cybersecurity and network security training.",
     experience: 6,
     status: "Inactive",
-    accredited: false
+    accredited: false,
+    trainingCenterId: 2,
+    accreditationDate: "2023-01-15"
   },
   {
     id: 4,
@@ -51,7 +59,9 @@ export const trainers: Trainer[] = [
     description: "Specializes in digital marketing and social media.",
     experience: 3,
     status: "Active",
-    accredited: true
+    accredited: true,
+    trainingCenterId: 1,
+    accreditationDate: "2023-01-15"
   },
   {
     id: 5,
@@ -61,7 +71,9 @@ export const trainers: Trainer[] = [
     description: "Experienced in database design and management.",
     experience: 7,
     status: "Active",
-    accredited: true
+    accredited: true,
+    trainingCenterId: 1,
+    accreditationDate: "2023-01-15"
   },
   {
     id: 6,
@@ -71,7 +83,9 @@ export const trainers: Trainer[] = [
     description: "Provides project management and leadership training.",
     experience: 5,
     status: "Active",
-    accredited: true
+    accredited: true,
+    trainingCenterId: 1,
+    accreditationDate: "2023-01-15"
   }
 ];
 

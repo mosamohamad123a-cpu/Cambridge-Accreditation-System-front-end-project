@@ -1,0 +1,63 @@
+
+<section class="ranking-page">
+
+  <div class="page-header">
+    <h1>Trainer Points Ranking</h1>
+    <p>View and compare trainers based on their total points.</p>
+  </div>
+
+  <div class="ranking-card">
+
+    <div class="table-header">
+      <h2>Trainer Leaderboard</h2>
+      <span>Total Trainers: {{ trainerRanking().length }}</span>
+    </div>
+
+    <div class="table-container">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Trainer Name</th>
+            <th>Specialization</th>
+            <th>Certificates</th>
+            <th>Training Hours</th>
+            <th>Total Points</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (trainer of trainerRanking(); track trainer.id; let i = $index) {
+            <tr>
+              <td>
+                @if (i === 0) {
+                  🥇
+                } @else if (i === 1) {
+                  🥈
+                } @else if (i === 2) {
+                  🥉
+                } @else {
+                  {{ i + 1 }}
+                }
+              </td>
+
+              <td>{{ trainer.name }}</td>
+              <td>{{ trainer.specialization }}</td>
+              <td>{{ trainer.totalCertificates }}</td>
+              <td>{{ trainer.totalTrainingHours }}</td>
+              <td class="points-value">{{ trainer.totalPoints }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6">No trainers found.</td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+</section>

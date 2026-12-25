@@ -1,0 +1,32 @@
+
+<nav class="trainer-nav">
+
+  <h2>Trainer Portal</h2>
+
+  <a routerLink="/trainer"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{exact: true}">
+    Dashboard
+  </a>
+
+  <a routerLink="/trainer/courses"
+     routerLinkActive="active">
+    My Courses
+  </a>
+
+  <a routerLink="/trainer/students"
+     routerLinkActive="active">
+    My Students
+  </a>
+
+  <a routerLink="/trainer/certificates"
+     routerLinkActive="active">
+    My Certificates
+  </a>
+
+</nav>
+
+<div class="trainer-content">
+  <router-outlet></router-outlet>
+</div>
+

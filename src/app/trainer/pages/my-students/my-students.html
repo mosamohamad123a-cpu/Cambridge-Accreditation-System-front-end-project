@@ -1,0 +1,49 @@
+
+
+<section class="students-page">
+
+  <h1>My Students</h1>
+  <p class="subtitle">Students enrolled in your assigned courses</p>
+
+  @if (trainerContext.relatedStudents().length > 0) {
+
+    <div class="students-grid">
+
+      @for (student of trainerContext.relatedStudents(); track student.id) {
+
+        <div class="student-card">
+
+          <div class="student-avatar">
+            {{ student.fullName.charAt(0).toUpperCase() }}
+          </div>
+
+          <div class="student-info">
+            <h2>{{ student.fullName }}</h2>
+
+            <p>
+              <strong>Email:</strong>
+              {{ student.email }}
+            </p>
+
+            <p>
+              <strong>Phone:</strong>
+              {{ student.phone }}
+            </p>
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-state">
+      <h2>No Students Found</h2>
+      <p>No students are currently enrolled in your courses.</p>
+    </div>
+
+  }
+
+</section>

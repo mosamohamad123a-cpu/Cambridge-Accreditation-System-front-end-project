@@ -1,0 +1,200 @@
+
+<section class="certificates-page">
+
+  <h1>Manage Certificate Requests</h1>
+  <p class="subtitle">Review certificate requests and manage individual certificates.</p>
+
+  @if (selectedRequest === null) {
+
+    <h2>Certificate Requests</h2>
+
+    @if (requests.length > 0) {
+
+      <div class="certificates-grid">
+
+        @for (request of requests; track request.id) {
+
+          <div class="certificate-card">
+
+            <h2>Request #{{ request.id }}</h2>
+
+            <p>
+              <strong>Training Center:</strong>
+              {{ getCenterName(request.trainingCenterId) }}
+            </p>
+
+            <p>
+              <strong>Course:</strong>
+              {{ getCourseName(request.courseId) }}
+            </p>
+
+            <p>
+              <strong>Request Date:</strong>
+              {{ request.requestedAt | date:'medium' }}
+            </p>
+
+            <p>
+              <strong>Certificate Count:</strong>
+              {{ getCertificateCount(request.id) }}
+            </p>
+
+            <button
+              type="button"
+              (click)="openRequest(request.id)">
+              View Certificates
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+        <h2>No Certificate Requests Found</h2>
+        <p>There are no certificate requests yet.</p>
+      </div>
+
+    }
+
+  } @else {
+
+    <div class="request-details">
+
+      <button type="button" class="back-button" (click)="closeRequest()">
+        ← Back to Requests
+      </button>
+
+      <h2>Request #{{ selectedRequest.id }}</h2>
+
+      <p>
+        <strong>Training Center:</strong>
+        {{ getCenterName(selectedRequest.trainingCenterId) }}
+      </p>
+
+      <p>
+        <strong>Course:</strong>
+        {{ getCourseName(selectedRequest.courseId) }}
+      </p>
+
+      <p>
+        <strong>Request Date:</strong>
+        {{ selectedRequest.requestedAt | date:'medium' }}
+      </p>
+
+      <h2>Individual Certificates</h2>
+
+      <div class="certificates-grid">
+
+        @for (certificate of selectedCertificates; track certificate.id) {
+
+          <div class="certificate-card">
+
+            <h2>Certificate #{{ certificate.id }}</h2>
+
+            <p>
+              <strong>Student:</strong>
+              {{ getStudentName(certificate.studentId) }}
+            </p>
+
+            <p>
+              <strong>Course:</strong>
+              {{ getCourseName(certificate.courseId) }}
+            </p>
+            <p class="status-row">
+  <strong>Current Status:</strong>
+
+  <span
+    class="status-badge"
+    [class.status-submitted]="certificate.status === 'Submitted'"
+    [class.status-received]="certificate.status === 'Received'"
+    [class.status-preparing]="certificate.status === 'Preparing'"
+    [class.status-ready]="certificate.status === 'Ready for Collection'"
+    [class.status-collected]="certificate.status === 'Collected'"
+    [class.status-completed]="certificate.status === 'Completed'">
+
+    {{ certificate.status }}
+
+  </span>
+</p>
+      
+
+            <p>
+              <strong>Available Next Action:</strong>
+              @if (getNextStatus(certificate.status); as nextStatus) {
+                Move to {{ nextStatus }}
+              } @else if (certificate.status === 'Ready for Collection') {
+                Waiting for Training Center
+              } @else {
+                Workflow completed
+              }
+            </p>
+<div class="history-section">
+
+  <h3>Status History</h3>
+
+  @if (getCertificateHistory(certificate.id).length > 0) {
+
+    <div class="history-list">
+
+      @for (
+        history of getCertificateHistory(certificate.id);
+        track history.id
+      ) {
+
+        <div class="history-item">
+
+          <div class="history-header">
+            <span class="history-transition">
+              {{ history.previousStatus }}
+              →
+              {{ history.newStatus }}
+            </span>
+
+            <span class="history-actor">
+              {{ history.actorType }}
+            </span>
+          </div>
+
+          <p class="history-date">
+            {{ history.changedAt | date:'medium' }}
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <p class="no-history">
+      No status changes recorded yet.
+    </p>
+
+  }
+
+</div>
+            @if (getNextStatus(certificate.status); as nextStatus) {
+
+              <button
+                type="button"
+                (click)="advanceStatus(certificate.id)">
+                Move to {{ nextStatus }}
+              </button>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  }
+
+</section>
